@@ -125,7 +125,7 @@ GitHub Actions runs all of these on every push and pull request. See `.github/wo
 ## Demonstration
 
 1. Show `docker compose ps` and the dashboard, with Wokwi running beside it.
-2. Click the potentiometer in Wokwi and turn it below 30%. The alert appears, the LED lights and the dashboard shows "Watering".
+2. Click the potentiometer in Wokwi and turn it below 35%. The alert appears, the LED lights and the dashboard shows "Watering".
 3. Turn it above 45%. The LED goes off and the alert is gone.
 4. Press **On** in the dashboard. The LED lights although the soil is wet. Press **Auto** to return.
 5. Stop the Wokwi simulation. After 15 seconds the dashboard shows the device as offline.

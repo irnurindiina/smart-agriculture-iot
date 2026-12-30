@@ -10,7 +10,7 @@ import time
 
 import paho.mqtt.client as mqtt
 
-PUMP_ON_BELOW = 30  # same limits as firmware/sketch.ino
+PUMP_ON_BELOW = 35  # same limits as firmware/sketch.ino
 PUMP_OFF_ABOVE = 45
 INTERVAL = 3  # seconds
 

@@ -20,7 +20,7 @@ const int SOIL_PIN = 34;
 const int DHT_PIN = 15;
 const int PUMP_PIN = 26;
 
-const float PUMP_ON_BELOW = 30;   // percent
+const float PUMP_ON_BELOW = 35;   // percent
 const float PUMP_OFF_ABOVE = 45;  // percent
 const unsigned long SEND_INTERVAL = 3000;  // milliseconds
 
