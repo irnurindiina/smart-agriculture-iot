@@ -1,0 +1,23 @@
+# __FARM_ID__ and __PUBLIC_BROKER__ are replaced when the container starts
+# (see the mosquitto service in docker-compose.yml).
+
+# Local broker, reachable only by the other containers in this Compose project.
+listener 1883
+allow_anonymous true
+persistence false
+
+# Bridge: Wokwi runs on the internet and cannot reach this computer, so it
+# talks to a public broker and Mosquitto copies our two topics across.
+connection public-bridge
+address __PUBLIC_BROKER__:1883
+remote_clientid __FARM_ID__-bridge
+cleansession true
+try_private false
+notifications false
+bridge_protocol_version mqttv311
+restart_timeout 5
+
+# in  = public broker -> local broker (sensor readings)
+# out = local broker -> public broker (pump commands)
+topic smartagri/__FARM_ID__/telemetry in 0
+topic smartagri/__FARM_ID__/pump/set out 1
