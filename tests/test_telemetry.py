@@ -41,7 +41,7 @@ def test_broken_payloads_are_rejected(payload):
 
 
 @pytest.mark.parametrize(
-    "moisture, expected", [(29.9, "DRY"), (30, "OK"), (80, "OK"), (80.1, "WET")]
+    "moisture, expected", [(34.9, "DRY"), (35, "OK"), (80, "OK"), (80.1, "WET")]
 )
 def test_soil_status_limits(moisture, expected):
     assert soil_status(moisture) == expected

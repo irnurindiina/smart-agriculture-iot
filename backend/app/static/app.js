@@ -46,8 +46,8 @@ function drawChart(readings) {
     svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#d5dccf"/>
             <text x="${left - 6}" y="${y(value) + 4}" text-anchor="end">${value}%</text>`;
   }
-  svg += `<line x1="${left}" x2="${right}" y1="${y(30)}" y2="${y(30)}" stroke="#a63d12" stroke-dasharray="4 4"/>
-          <text x="${left + 4}" y="${y(30) + 20}">Dry below 30%</text>`;
+  svg += `<line x1="${left}" x2="${right}" y1="${y(35)}" y2="${y(35)}" stroke="#a63d12" stroke-dasharray="4 4"/>
+          <text x="${left + 4}" y="${y(35) + 20}">Dry below 35%</text>`;
 
   // The newest reading is always at the right edge.
   const points = readings.map((r, i) => {

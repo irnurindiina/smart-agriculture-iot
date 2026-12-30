@@ -2,7 +2,7 @@
 
 import json
 
-DRY_BELOW = 30  # percent; the ESP32 starts the pump under this level
+DRY_BELOW = 35  # percent; the ESP32 starts the pump under this level
 WET_ABOVE = 80  # percent
 
 # Allowed range for each number. Temperature and humidity limits come from
