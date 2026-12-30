@@ -1,0 +1,5 @@
+# Keep Linux line endings so config files work inside containers,
+# even when the repository is cloned on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
