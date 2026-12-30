@@ -1,0 +1,54 @@
+services:
+  # MQTT broker: passes messages between the device and the backend.
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    environment:
+      FARM_ID: ${FARM_ID:?Copy .env.example to .env first}
+      PUBLIC_BROKER: ${PUBLIC_BROKER:-broker.hivemq.com}
+    volumes:
+      - ./mosquitto/mosquitto.conf.template:/etc/mosquitto.conf.template:ro
+    # Fill in the template, then start the broker with the result.
+    command:
+      - sh
+      - -c
+      - >-
+        sed -e "s/__FARM_ID__/$$FARM_ID/g" -e "s/__PUBLIC_BROKER__/$$PUBLIC_BROKER/g"
+        /etc/mosquitto.conf.template > /tmp/mosquitto.conf
+        && exec mosquitto -c /tmp/mosquitto.conf
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/broker/uptime", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Backend: saves readings to SQLite, serves the API and the web dashboard.
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      FARM_ID: ${FARM_ID}
+      MQTT_HOST: mosquitto
+      DATABASE_PATH: /data/readings.db
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    volumes:
+      - readings:/data
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+
+  # Optional stand-in for the ESP32. Starts only with: --profile sim
+  simulator:
+    build: ./simulator
+    profiles: ["sim"]
+    restart: unless-stopped
+    environment:
+      FARM_ID: ${FARM_ID}
+      MQTT_HOST: mosquitto
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+
+volumes:
+  readings:
