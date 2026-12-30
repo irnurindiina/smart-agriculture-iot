@@ -1,6 +1,6 @@
 # Smart Agriculture
 
-A small IoT system that watches soil moisture, waters the soil when it is dry, and shows everything on a web dashboard. Built for the DevOps Essential final assessment.
+An IoT system for soil monitoring and automated irrigation. An ESP32 publishes sensor data over MQTT, a containerised backend stores and serves it, and a web dashboard provides live status, alerts and pump control.
 
 - An ESP32 (simulated in Wokwi) reads soil moisture, temperature and humidity, and controls a pump.
 - The dashboard shows live readings, a dry-soil alert and a history chart.
@@ -43,7 +43,7 @@ flowchart LR
 | `smartagri/<FARM_ID>/telemetry` | device to backend | `{"soil_moisture":42.5,"temperature":29.1,"humidity":70.2,"pump":"OFF","mode":"AUTO","source":"wokwi"}` |
 | `smartagri/<FARM_ID>/pump/set` | backend to device | `{"mode":"ON"}` (or `OFF`, `AUTO`) |
 
-In `AUTO`, the pump starts below 30% moisture and stops at 45%. The gap stops it switching on and off rapidly.
+In `AUTO`, the pump starts below 35% moisture and stops at 45%. The gap stops it switching on and off rapidly.
 
 ### API
 
