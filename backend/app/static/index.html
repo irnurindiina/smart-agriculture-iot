@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Agriculture</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Agriculture</h1>
+    <p id="connection" class="connection offline">Waiting for data</p>
+  </header>
+
+  <p id="alert" class="alert" role="alert" hidden></p>
+
+  <main>
+    <section class="soil" aria-labelledby="soil-title">
+      <h2 id="soil-title">Soil moisture</h2>
+      <div class="soil-body">
+        <div class="column" aria-hidden="true">
+          <div id="water" class="water"></div>
+          <span class="mark" style="bottom: 45%">45% pump stops</span>
+          <span class="mark" style="bottom: 30%">30% pump starts</span>
+        </div>
+        <div>
+          <p class="big"><span id="moisture">--</span><small>%</small></p>
+          <p id="soil-status" class="muted">No reading yet</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="pump-title">
+      <h2 id="pump-title">Water pump</h2>
+      <p class="medium" id="pump">--</p>
+      <div class="modes" role="group" aria-label="Pump mode">
+        <button data-mode="AUTO" aria-pressed="false">Auto</button>
+        <button data-mode="ON" aria-pressed="false">On</button>
+        <button data-mode="OFF" aria-pressed="false">Off</button>
+      </div>
+      <p id="message" class="muted" role="status">Auto waters the soil only when it is dry.</p>
+    </section>
+
+    <section aria-labelledby="air-title">
+      <h2 id="air-title">Air</h2>
+      <dl>
+        <div><dt>Temperature</dt><dd><span id="temperature">--</span> °C</dd></div>
+        <div><dt>Humidity</dt><dd><span id="humidity">--</span> %</dd></div>
+      </dl>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title">Soil moisture, last 60 readings</h2>
+      <svg id="chart" viewBox="0 0 640 200" role="img" aria-label="Line chart of soil moisture"></svg>
+    </section>
+  </main>
+
+  <footer id="source" class="muted"></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
