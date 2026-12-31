@@ -155,10 +155,28 @@ backend/             Flask API, MQTT client, SQLite storage, dashboard
 mosquitto/           MQTT broker configuration
 tests/               Unit tests
 scripts/             End-to-end test
-docs/                Contribution summary and screenshots
+docs/                Screenshots
 .github/workflows/   GitHub Actions workflow
 ```
 
-## Contribution and tools
+## Screenshots
 
-See [docs/contribution-summary.md](docs/contribution-summary.md).
+**Live dashboard**
+
+![Dashboard with live readings](docs/screenshots/dashboard.png)
+
+**Dry-soil alert with the pump running**
+
+![Dashboard showing a dry-soil alert](docs/screenshots/dashboard-alert.png)
+
+**ESP32 simulation in Wokwi**
+
+![ESP32 circuit running in Wokwi](docs/screenshots/wokwi.png)
+
+**Containers**
+
+![Healthy Docker containers](docs/screenshots/docker-ps.png)
+
+**CI pipeline**
+
+![Successful GitHub Actions run](docs/screenshots/github-actions.png)
